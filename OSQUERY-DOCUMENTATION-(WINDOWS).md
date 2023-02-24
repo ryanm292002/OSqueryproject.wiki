@@ -21,7 +21,7 @@
 
 ## Enable OSQuery Integration with Wazuh Manager
 1. Open C:\Program Files (x86)\ossec-agent\ossec.conf
-2. Edit the config with the following:
+2. Edit the config under the "OSQuery Integration" section with the following:
 
         <wodle name="osquery">
             <disabled>no</disabled>

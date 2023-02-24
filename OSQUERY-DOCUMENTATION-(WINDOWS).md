@@ -22,13 +22,13 @@
 ## Enable OSQuery Integration with Wazuh Manager
 1. Open C:\Program Files (x86)\ossec-agent\ossec.conf
 2. Edit the config with the following:
-<pre><wodle name="osquery">
-    <disabled>no</disabled>
-    <run_daemon>yes</run_daemon>
-    <bin_path>C:\Program Files\osquery\osqueryd</bin_path>
-    <log_path>C:\Program Files\osquery\log\osqueryd.results.log</log_path>
-    <config_path>C:\Program Files\osquery\osquery.conf</config_path>
-    <add_labels>no</add_labels>
-</wodle>
+<pre>\<wodle name="osquery">
+    \<disabled>no\</disabled>
+    \<run_daemon>yes\</run_daemon>
+    \<bin_path>C:\Program Files\osquery\osqueryd\</bin_path>
+    \<log_path>C:\Program Files\osquery\log\osqueryd.results.log\</log_path>
+    \<config_path>C:\Program Files\osquery\osquery.conf\</config_path>
+    \<add_labels>no\</add_labels>
+\</wodle>
 </pre>
 

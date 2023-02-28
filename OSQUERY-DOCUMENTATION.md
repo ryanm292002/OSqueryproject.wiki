@@ -54,35 +54,25 @@ https://unixcop.com/osquery-integration-with-wazuh/ <br>
         `"query": "SELECT hostname, cpu_brand, physical_memory FROM system_info;",` <br>
         `"interval": 3600`  <br>
         `},` <br>
-        `"high_load_average": {` <br>
-        `"query": "SELECT period, average, '70%' AS 'threshold' FROM load_average WHERE period = '15m' AND average > '0.7';",` <br>
-        `"interval": 900,` <br>
-        `"description": "Report if load charge is over 70 percent."` <br>
-        `},` <br>
-        `"low_free_memory": {` <br>
-        `"query": "SELECT memory_total, memory_free, CAST(memory_free AS real) / memory_total AS memory_free_perc, '10%' AS threshold FROM memory_info <br>WHERE memory_free_perc < 0.1;",`<br>
-        `"interval": 1800,` <br>
-        `"description": "Free RAM is under 10%."` <br>
+        `"cpu_info": {` <br>
+        `"query": "SELECT model FROM cpu_info;",`<br>
+        `"interval": 60,` <br>
         `}` <br>
     `},` <br>
-    `"packs": {` <br>
-        `"osquery-monitoring": "/opt/osquery/share/osquery/packs/osquery-monitoring.conf",` <br>
-        `"incident-response": "/opt/osquery/share/osquery/packs/incident-response.conf",` <br>
-        `"it-compliance": "/opt/osquery/share/osquery/packs/it-compliance.conf",` <br>
-        `"vuln-management": "/opt/osquery/share/osquery/packs/vuln-management.conf",` <br>
-        `"hardware-monitoring": "/opt/osquery/share/osquery/packs/hardware-monitoring.conf",` <br>
-        `"ossec-rootkit": "/opt/osquery/share/osquery/packs/ossec-rootkit.conf"` <br>
-    `}` <br>
 `}` <br>
 
 
 **Enable and start osqueryd <br>**
-`osqueryctl enable osqueryd` <br>
-`osqueryctl start osqueryd` <br>
 
-**In /var/ossec/etc/ossec.conf**: add the osquery wodle/ change if ones already there
-![image](https://user-images.githubusercontent.com/71150667/218524560-7461aa14-5da3-4eed-9ed3-93daf3ee79c6.png) <br>
-**THEN DO on device you installed osquery on:** <br>
-`systemctl start osqueryd` <br>
+* DO NOT START OSQUERYD
+
+**In /var/ossec/etc/ossec.conf**: add the osquery wodle/ change if ones already there (Or this can be added to 'Wazuh > Groups > Files > agent.conf'
+
+![image](https://user-images.githubusercontent.com/71150667/218524560-7461aa14-5da3-4eed-9ed3-93daf3ee79c6.png) 
+<br>
+**THEN DO on device you installed osquery on:** 
+<br>
+`systemctl start osqueryd` 
+<br>
 `systemctl restart wazuh-agent`
 
